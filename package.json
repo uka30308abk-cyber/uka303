@@ -1,0 +1,10 @@
+{
+  "name": "uka303",
+  "private": true,
+  "description": "uKa303 公式サイト",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "preview": "node scripts/build.js && npx serve public"
+  },
+  "engines": { "node": ">=18" }
+}
