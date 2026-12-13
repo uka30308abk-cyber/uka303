@@ -36,7 +36,8 @@ const yen = (p) => (typeof p === 'number' ? `¥${p.toLocaleString('ja-JP')}` : e
 const dateDot = (d) => d.replace(/-/g, '.');
 const ARROW = '<svg class="ic-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 const BOTTLE = '<svg class="logo-bottle" viewBox="0 0 12 40" aria-hidden="true"><path d="M4.2 0h3.6v2.6h-.4v7.2c0 1.6 3.6 3 3.6 7.2V38a2 2 0 0 1-2 2H2.9a2 2 0 0 1-2-2V17c0-4.2 3.6-5.6 3.6-7.2V2.6h-.3z" fill="currentColor"/></svg>';
-const logo = (root) => `<a class="logo" href="${root}" aria-label="${esc(site.name)} ホーム"><span>uKa</span>${BOTTLE}<span>303</span></a>`;
+// ロゴ画像は src/img/logo-white.png（白）。同じ名前で上書きすれば差し替えられます。
+const logo = (root) => `<a class="logo" href="${root}"><img src="${root}assets/img/logo-white.png" alt="${esc(site.name)}" width="717" height="241"></a>`;
 
 /* ---------- ページ一覧（メニュー・フッター・サイトマップ共通） ---------- */
 const NAV = [
