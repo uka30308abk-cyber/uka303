@@ -27,6 +27,10 @@ news.items.sort(byDate);
 column.items.sort(byDate);
 
 const BASE = site.domain.replace(/\/$/, '');
+// CSS・JSを更新したとき、ブラウザに古いものが残らないようにする目印
+const crypto = require('crypto');
+const ver = (f) => crypto.createHash('md5').update(fs.readFileSync(path.join(SRC, f))).digest('hex').slice(0, 8);
+const CSS_V = ver('css/style.css'), JS_V = ver('js/main.js');
 
 /* ---------- 小さな道具 ---------- */
 const esc = (s) => String(s ?? '')
@@ -37,7 +41,7 @@ const dateDot = (d) => d.replace(/-/g, '.');
 const ARROW = '<svg class="ic-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 const BOTTLE = '<svg class="logo-bottle" viewBox="0 0 12 40" aria-hidden="true"><path d="M4.2 0h3.6v2.6h-.4v7.2c0 1.6 3.6 3 3.6 7.2V38a2 2 0 0 1-2 2H2.9a2 2 0 0 1-2-2V17c0-4.2 3.6-5.6 3.6-7.2V2.6h-.3z" fill="currentColor"/></svg>';
 // ロゴ画像は src/img/logo-white.png（白）。同じ名前で上書きすれば差し替えられます。
-const logo = (root) => `<a class="logo" href="${root}"><img src="${root}assets/img/logo-white.png" alt="${esc(site.name)}" width="717" height="241"></a>`;
+const logo = (root) => `<a class="logo" href="${root}"><img src="${root}assets/img/logo-white.png" alt="${esc(site.name)}" width="101" height="34"></a>`;
 
 /* ---------- ページ一覧（メニュー・フッター・サイトマップ共通） ---------- */
 const NAV = [
@@ -229,7 +233,7 @@ function layout({ urlPath, title, description, body, ogImage, crumbs, extraLD = 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${root}assets/css/style.css">
+<link rel="stylesheet" href="${root}assets/css/style.css?v=${CSS_V}">
 ${lds.map(ldScript).join('\n')}
 </head>
 <body class="${bodyClass}">
@@ -279,7 +283,7 @@ ${body}
   </div>
 </div>
 
-<script src="${root}assets/js/main.js" defer></script>
+<script src="${root}assets/js/main.js?v=${JS_V}" defer></script>
 </body>
 </html>
 `;
