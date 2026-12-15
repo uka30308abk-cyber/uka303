@@ -78,11 +78,17 @@ const faqAll = () => {
   return cats.map((c) => `<h2 class="h-line">${esc(c)}</h2>${faqItems(faq.items.filter((f) => f.category === c))}`).join('');
 };
 
-const menuItem = (root, m) => `<li class="menu-item${m.image ? ' has-img' : ''}">
+const menuItem = (root, m) => {
+  if (m.heading) return `<li class="menu-sub">${esc(m.heading)}</li>`;
+  const price = Array.isArray(m.prices)
+    ? m.prices.map(([label, p]) => `<span class="mi-p"><small>${esc(label)}</small>${yen(p)}</span>`).join('')
+    : (m.price === '' || m.price === undefined ? '' : m.price === 0 && m.note ? '' : yen(m.price));
+  return `<li class="menu-item${m.image ? ' has-img' : ''}">
   ${m.image ? `<div class="mi-img">${img(root, m.image, m.name)}</div>` : ''}
-  <div class="mi-body"><div class="mi-head"><h3>${esc(m.name)}</h3>
-  <p class="mi-price">${m.price === '' || m.price === undefined ? '' : m.price === 0 && m.note ? '' : yen(m.price)}${m.note ? `<small>${esc(m.note)}</small>` : ''}</p></div>
-  <p class="mi-desc">${esc(m.desc)}</p></div></li>`;
+  <div class="mi-body">${m.badge ? `<span class="mi-badge">${esc(m.badge)}</span>` : ''}<div class="mi-head${Array.isArray(m.prices) ? ' multi' : ''}"><h3>${esc(m.name)}</h3>
+  <p class="mi-price">${price}${m.note ? `<small>${esc(m.note)}</small>` : ''}</p></div>
+  ${m.desc ? `<p class="mi-desc">${esc(m.desc)}</p>` : ''}</div></li>`;
+};
 
 const menuCategory = (root, id, withHead = true) => {
   const c = menu.categories.find((x) => x.id === id);
@@ -92,7 +98,7 @@ const menuCategory = (root, id, withHead = true) => {
   ${c.note ? `<p class="note">※ ${esc(c.note)}</p>` : ''}</section>`;
 };
 const menuAll = (root) => `<nav class="menu-tabs" aria-label="メニューの種類">${menu.categories.map((c) =>
-  `<a href="#${c.id}">${esc(c.title.replace(/（.*）/, ''))}</a>`).join('')}</nav>${menu.categories.map((c) => menuCategory(root, c.id)).join('')}
+  `<a href="#${c.id}">${esc(c.title.replace(/（.*）/, '').replace(/・.*/, ''))}</a>`).join('')}</nav>${menu.categories.map((c) => menuCategory(root, c.id)).join('')}
   <p class="note">※ 価格は税込です。仕入れにより内容が変わる場合がございます。</p>`;
 
 const hoursList = () => `<dl class="hours">${site.hours.map((h) =>

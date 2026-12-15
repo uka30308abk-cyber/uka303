@@ -302,11 +302,20 @@ small { font-size: .8em; }
 .menu-item { padding: 18px 0; border-bottom: 1px dashed var(--line); }
 .menu-item.has-img { display: grid; grid-template-columns: 96px 1fr; gap: 14px; }
 .mi-img img { width: 96px; aspect-ratio: 1; object-fit: cover; }
-.mi-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.mi-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.mi-price { margin-left: auto !important; }
+.mi-head:not(.multi) { flex-wrap: nowrap; }
+.mi-head:not(.multi) h3 { flex: 1 1 auto; min-width: 0; }
 .mi-head h3 { font-size: 15.5px; letter-spacing: .04em; }
 .mi-price { margin: 0; font-family: var(--italic); font-style: italic; font-size: 18px; white-space: nowrap; color: var(--navy); }
 .mi-price small { font-family: var(--sans); font-style: normal; font-size: 11px; margin-left: 2px; }
 .mi-desc { font-size: 13px; color: #555; margin: 4px 0 0; }
+.mi-badge { display: inline-block; font-size: 10.5px; letter-spacing: .08em; padding: 1px 8px; margin-bottom: 4px; background: var(--wood); color: #fff; }
+.mi-p { display: inline-flex; align-items: baseline; gap: 3px; margin-left: 10px; }
+.mi-p:first-child { margin-left: 0; }
+.mi-p small { font-family: var(--sans); font-style: normal; font-size: 10.5px; color: #777; }
+.menu-sub { grid-column: 1 / -1; list-style: none; margin: 26px 0 0; padding: 6px 12px; background: var(--navy); color: #fff; font-family: var(--mincho); font-size: 14px; letter-spacing: .12em; }
+.menu-sub:first-child { margin-top: 0; }
 
 /* カード（オンラインショップ・特徴など） */
 .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
