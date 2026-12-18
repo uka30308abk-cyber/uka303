@@ -67,7 +67,7 @@ const columnRows = (root, items) => `<ul class="list-column">${items.map((c) => 
   <li><a href="${root}column/${c.id}/"><time datetime="${c.date}">${dateDot(c.date)}</time><span class="t">${esc(c.title)}</span></a></li>`).join('')}</ul>`;
 
 const columnCards = (root, items) => `<ul class="cards-column">${items.map((c) => `
-  <li><a href="${root}column/${c.id}/"><div class="thumb">${img(root, c.image, c.title)}</div>
+  <li><a href="${root}column/${c.id}/">
   <div class="body"><time datetime="${c.date}">${dateDot(c.date)}</time><p class="t">${esc(c.title)}</p>
   <p class="tags">${(c.tags || []).map((t) => `<span>#${esc(t)}</span>`).join('')}</p></div></a></li>`).join('')}</ul>`;
 
@@ -397,7 +397,6 @@ column.items.forEach((c) => {
   const body = `<article class="article">
   <header class="article-head"><time datetime="${c.date}">${dateDot(c.date)}</time><h1>${esc(c.title)}</h1>
   <p class="tags">${(c.tags || []).map((t) => `<span>#${esc(t)}</span>`).join('')}</p></header>
-  ${c.image ? `<figure class="article-img">${img('{{root}}', c.image, c.title)}</figure>` : ''}
   <div class="article-body">${c.body.map((p) => p.startsWith('## ') ? `<h2>${esc(p.slice(3))}</h2>` : `<p>${esc(p)}</p>`).join('')}</div>
   <aside class="article-cta">
     <p class="h">uKa303でお待ちしております</p>

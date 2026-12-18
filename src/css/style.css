@@ -176,9 +176,7 @@ small { font-size: .8em; }
 
 /* コラムカード */
 .cards-column { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
-.cards-column a { display: grid; grid-template-columns: 112px 1fr; gap: 14px; text-decoration: none; align-items: start; }
-.cards-column .thumb img { width: 112px; aspect-ratio: 1; object-fit: cover; }
-.cards-column .thumb:empty { width: 112px; aspect-ratio: 1; background: var(--concrete-2); }
+.cards-column a { display: block; padding: 14px 4px; border-bottom: 1px solid var(--line); text-decoration: none; }
 .cards-column time { font-family: var(--italic); font-style: italic; color: var(--wood); font-size: 13px; }
 .cards-column .t { font-size: 14px; line-height: 1.65; margin: 2px 0 6px; font-weight: 500; }
 .tags { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -419,8 +417,6 @@ small { font-size: .8em; }
   .story.reverse img { order: 2; }
   .cards { grid-template-columns: repeat(3, 1fr); }
   .cards-column { grid-template-columns: 1fr 1fr; gap: 28px; }
-  .cards-column a { grid-template-columns: 140px 1fr; }
-  .cards-column .thumb img { width: 140px; }
   .fixed-cta { left: auto; right: 24px; bottom: 24px; width: 340px; border-radius: 2px; overflow: hidden; }
   body { padding-bottom: 0; }
   .drawer { padding-top: 56px; }
