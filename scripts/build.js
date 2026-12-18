@@ -53,7 +53,9 @@ const NAV = [
   ['recruit/', '採用情報'], ['access/', '店舗情報・アクセス'], ['contact/', 'お問い合わせ'],
   ['privacy/', 'プライバシーポリシー'], ['sitemap/', 'サイトマップ'],
 ];
-const navList = (root, cls) => `<ul class="${cls}">${NAV.map(([href, label]) =>
+// メニューとフッターに出さないページ（ページ自体とサイトマップには残ります）
+const NAV_HIDDEN = ['lunch/', 'dinner/', 'wine/', 'anniversary/'];
+const navList = (root, cls) => `<ul class="${cls}">${NAV.filter(([href]) => !NAV_HIDDEN.includes(href)).map(([href, label]) =>
   `<li><a href="${root}${href}">${label}${ARROW}</a></li>`).join('')}</ul>`;
 
 /* ---------- 部品（{{include:名前}} で呼び出し） ---------- */
