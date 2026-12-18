@@ -38,6 +38,7 @@
   "formEndpoint": "",
   "_formEndpointの説明": "お問い合わせフォームの送信先です。Formspree などで発行したURLを入れるとフォームが使えるようになります。空のままだとフォームは表示されず、電話と予約ページへの案内になります。",
 
+  "googleMapUrl": "https://maps.app.goo.gl/moSvKyP8wiCAvmse9",
   "instagram": "",
   "priceRange": "¥2,000～¥8,000",
   "servesCuisine": ["フレンチ", "ビストロ", "定食", "ワインバー"],

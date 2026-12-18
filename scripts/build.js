@@ -124,7 +124,8 @@ const storeTable = () => `<table class="tbl"><tbody>
 </tbody></table>`;
 
 const mapEmbed = () => `<div class="map"><iframe title="${esc(site.name)}の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-  src="https://maps.google.com/maps?q=${encodeURIComponent(site.prefecture + site.city + site.street.replace(/ .*$/, ''))}&z=17&output=embed"></iframe></div>`;
+  src="https://maps.google.com/maps?q=${encodeURIComponent(site.prefecture + site.city + site.street.replace(/ .*$/, ''))}&z=17&output=embed"></iframe></div>
+  ${site.googleMapUrl ? `<p class="center map-btn"><a class="btn btn-main" href="${esc(site.googleMapUrl)}" target="_blank" rel="noopener">Googleマップで見る${ARROW}</a></p>` : ''}`;
 
 const reserveBox = () => `<div class="reserve-box">
   <a class="btn btn-tel" href="tel:${site.tel.replace(/-/g, '')}"><span class="lbl">お電話で予約</span><span class="num">${esc(site.tel)}</span></a>
@@ -202,7 +203,8 @@ const restaurantLD = () => ({
   priceRange: site.priceRange,
   acceptsReservations: 'True',
   menu: `${BASE}/menu/`,
-  sameAs: [site.reserveUrl, site.instagram].filter(Boolean),
+  ...(site.googleMapUrl ? { hasMap: site.googleMapUrl } : {}),
+  sameAs: [site.googleMapUrl, site.reserveUrl, site.instagram].filter(Boolean),
 });
 const breadcrumbLD = (crumbs) => ({
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
