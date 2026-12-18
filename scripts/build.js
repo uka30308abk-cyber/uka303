@@ -48,7 +48,7 @@ const logo = (root) => `<a class="logo" href="${root}"><img src="${root}assets/i
 /* ---------- ページ一覧（メニュー・フッター・サイトマップ共通） ---------- */
 const NAV = [
   ['', 'ホーム'], ['kodawari/', 'こだわり'], ['menu/', 'メニュー'], ['shop/', 'オンラインショップ'],
-  ['faq/', 'よくあるご質問'], ['feature/', '当店の特徴'], ['news/', 'お知らせ'], ['column/', 'コラム'],
+  ['faq/', 'よくあるご質問'], ['news/', 'お知らせ'], ['column/', 'コラム'],
   ['lunch/', 'ランチ'], ['dinner/', 'ディナー'], ['wine/', 'ワイン'], ['anniversary/', '記念日・デート'],
   ['recruit/', '採用情報'], ['access/', '店舗情報・アクセス'], ['contact/', 'お問い合わせ'],
   ['privacy/', 'プライバシーポリシー'], ['sitemap/', 'サイトマップ'],
