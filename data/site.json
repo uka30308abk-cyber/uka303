@@ -32,8 +32,8 @@
   "parking": "専用駐車場はございません（近隣にコインパーキングあり）",
   "kids": "お子様連れ歓迎（お子様メニュー・ベビーカー入店可）",
 
-  "reserveUrl": "https://tabelog.com/aichi/A2301/A230105/23097042/",
-  "reserveLabel": "食べログで予約",
+  "reserveUrl": "https://booking.resty.jp/webrsv/search/s014505301/38129?isfixshop=true&affiid=glb",
+  "reserveLabel": "ネットで予約する",
 
   "formEndpoint": "",
   "_formEndpointの説明": "お問い合わせフォームの送信先です。Formspree などで発行したURLを入れるとフォームが使えるようになります。空のままだとフォームは表示されず、電話と予約ページへの案内になります。",

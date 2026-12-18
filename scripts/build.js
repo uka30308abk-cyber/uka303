@@ -201,10 +201,10 @@ const restaurantLD = () => ({
   }),
   servesCuisine: site.servesCuisine,
   priceRange: site.priceRange,
-  acceptsReservations: 'True',
+  acceptsReservations: site.reserveUrl || 'True',
   menu: `${BASE}/menu/`,
   ...(site.googleMapUrl ? { hasMap: site.googleMapUrl } : {}),
-  sameAs: [site.googleMapUrl, site.reserveUrl, site.instagram].filter(Boolean),
+  sameAs: [site.googleMapUrl, site.instagram].filter(Boolean),
 });
 const breadcrumbLD = (crumbs) => ({
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
