@@ -27,6 +27,8 @@ news.items.sort(byDate);
 column.items.sort(byDate);
 
 const BASE = site.domain.replace(/\/$/, '');
+// 表示用の店名「uKa303（ウカ）」
+const DISPLAY_NAME = site.nameKana ? `${site.name}（${site.nameKana}）` : site.name;
 // CSS・JSを更新したとき、ブラウザに古いものが残らないようにする目印
 const crypto = require('crypto');
 const ver = (f) => crypto.createHash('md5').update(fs.readFileSync(path.join(SRC, f))).digest('hex').slice(0, 8);
@@ -41,7 +43,7 @@ const dateDot = (d) => d.replace(/-/g, '.');
 const ARROW = '<svg class="ic-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 const BOTTLE = '<svg class="logo-bottle" viewBox="0 0 12 40" aria-hidden="true"><path d="M4.2 0h3.6v2.6h-.4v7.2c0 1.6 3.6 3 3.6 7.2V38a2 2 0 0 1-2 2H2.9a2 2 0 0 1-2-2V17c0-4.2 3.6-5.6 3.6-7.2V2.6h-.3z" fill="currentColor"/></svg>';
 // ロゴ画像は src/img/logo-white.png（白）。同じ名前で上書きすれば差し替えられます。
-const logo = (root) => `<a class="logo" href="${root}"><img src="${root}assets/img/logo-white.png" alt="${esc(site.name)}" width="101" height="34"></a>`;
+const logo = (root) => `<a class="logo" href="${root}"><img src="${root}assets/img/logo-white.png" alt="${esc(DISPLAY_NAME)}" width="101" height="34"></a>`;
 
 /* ---------- ページ一覧（メニュー・フッター・サイトマップ共通） ---------- */
 const NAV = [
@@ -106,7 +108,8 @@ const hoursList = () => `<dl class="hours">${site.hours.map((h) =>
 
 const fullAddress = () => `〒${site.postalCode} ${site.prefecture}${site.city}${site.street}`;
 const storeTable = () => `<table class="tbl"><tbody>
-  <tr><th>店名</th><td>${esc(site.name)}</td></tr>
+  <tr><th>店名</th><td>${esc(DISPLAY_NAME)}</td></tr>
+  ${site.nameHiragana ? `<tr><th>読み方</th><td>${esc(site.nameHiragana)}（${esc(site.nameKana)}）</td></tr>` : ''}
   <tr><th>住所</th><td>${esc(fullAddress())}</td></tr>
   <tr><th>アクセス</th><td>${esc(site.access)}</td></tr>
   <tr><th>電話番号</th><td><a href="tel:${site.tel.replace(/-/g, '')}">${esc(site.tel)}</a></td></tr>
@@ -181,6 +184,7 @@ const restaurantLD = () => ({
   '@type': 'Restaurant',
   '@id': `${BASE}/#restaurant`,
   name: site.name,
+  alternateName: site.searchNames || [],
   description: site.concept,
   url: `${BASE}/`,
   telephone: site.tel,
@@ -210,7 +214,7 @@ const ldScript = (obj) => `<script type="application/ld+json">${JSON.stringify(o
 function layout({ urlPath, title, description, body, ogImage, crumbs, extraLD = [], bodyClass = '' }) {
   const depth = urlPath.split('/').filter(Boolean).length;
   const root = depth === 0 ? './' : '../'.repeat(depth);
-  const fullTitle = urlPath === '' ? title : `${title}｜${site.name}`;
+  const fullTitle = urlPath === '' ? title : `${title}｜${DISPLAY_NAME}`;
   const canonical = `${BASE}/${urlPath}`;
   const og = `${BASE}/assets/img/${ogImage || 'counter-wide.jpg'}`;
   const crumbHtml = crumbs && crumbs.length > 1 ? `<nav class="crumbs" aria-label="パンくずリスト"><ol>${crumbs.map(([n, p], i) =>
@@ -228,7 +232,7 @@ function layout({ urlPath, title, description, body, ogImage, crumbs, extraLD = 
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
 <meta property="og:type" content="${urlPath === '' ? 'website' : 'article'}">
-<meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:site_name" content="${esc(DISPLAY_NAME)}">
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
@@ -270,7 +274,7 @@ ${body}
   <nav aria-label="フッターメニュー">${navList(root, 'nav-grid')}</nav>
   <div class="foot-brand">
     ${logo(root)}
-    <p class="foot-addr">${esc(fullAddress())}<br>TEL ${esc(site.tel)}／${esc(site.holiday)}定休</p>
+    <p class="foot-addr">${esc(DISPLAY_NAME)}｜名古屋・東別院 フレンチの技法で仕立てる定食とワインのお店<br>${esc(fullAddress())}<br>TEL ${esc(site.tel)}／${esc(site.holiday)}定休</p>
     <p class="copy"><small>&copy; ${esc(site.copyrightYear)} ${esc(site.name)}</small></p>
   </div>
 </footer>
