@@ -148,8 +148,9 @@ const contactForm = () => site.formEndpoint ? `<form class="form" action="${esc(
   <label>お問い合わせ内容<span class="req">必須</span><textarea name="message" rows="6" required></textarea></label>
   <label class="check"><input type="checkbox" required> <span><a href="../privacy/">プライバシーポリシー</a>に同意する</span></label>
   <button class="btn btn-main" type="submit">送信する${ARROW}</button></form>`
-  : `<div class="notice"><p>メールフォームは現在準備中です。<br>お問い合わせは、お電話にてお願いいたします。</p>
-  <a class="btn btn-tel" href="tel:${site.tel.replace(/-/g, '')}"><span class="lbl">お電話でのお問い合わせ</span><span class="num">${esc(site.tel)}</span></a></div>`;
+  : `<div class="notice"><p>メールでのお問い合わせは受け付けておりません。<br>お問い合わせは、お電話${site.instagram ? 'またはInstagramのDM' : ''}にてお願いいたします。</p>
+  <a class="btn btn-tel" href="tel:${site.tel.replace(/-/g, '')}"><span class="lbl">お電話でのお問い合わせ</span><span class="num">${esc(site.tel)}</span></a>
+  ${site.instagram ? `<a class="btn btn-web" href="${esc(site.instagram)}" target="_blank" rel="noopener">InstagramのDMでお問い合わせ${ARROW}</a>` : ''}</div>`;
 
 const columnByTag = (root, tag) => {
   const list = column.items.filter((c) => (c.tags || []).includes(tag)).slice(0, 3);
