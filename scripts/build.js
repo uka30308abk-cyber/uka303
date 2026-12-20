@@ -27,8 +27,8 @@ news.items.sort(byDate);
 column.items.sort(byDate);
 
 const BASE = site.domain.replace(/\/$/, '');
-// 表示用の店名「uKa303（ウカ）」
-const DISPLAY_NAME = site.nameKana ? `${site.name}（${site.nameKana}）` : site.name;
+// 表示用の店名「uKa303」（読み方は店舗情報の「読み方」と検索エンジン向けの情報に入ります）
+const DISPLAY_NAME = site.name;
 // CSS・JSを更新したとき、ブラウザに古いものが残らないようにする目印
 const crypto = require('crypto');
 const ver = (f) => crypto.createHash('md5').update(fs.readFileSync(path.join(SRC, f))).digest('hex').slice(0, 8);
@@ -224,7 +224,8 @@ function layout({ urlPath, title, description, body, ogImage, crumbs, extraLD = 
   const og = `${BASE}/assets/img/${ogImage || 'counter-wide.jpg'}`;
   const crumbHtml = crumbs && crumbs.length > 1 ? `<nav class="crumbs" aria-label="パンくずリスト"><ol>${crumbs.map(([n, p], i) =>
     i === crumbs.length - 1 ? `<li aria-current="page">${esc(n)}</li>` : `<li><a href="${root}${p}">${esc(n)}</a></li>`).join('')}</ol></nav>` : '';
-  const lds = [restaurantLD(), ...(crumbs && crumbs.length > 1 ? [breadcrumbLD(crumbs)] : []), ...extraLD];
+  const websiteLD = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${BASE}/#website`, name: site.name, alternateName: site.searchNames || [], url: `${BASE}/` };
+  const lds = [restaurantLD(), ...(urlPath === '' ? [websiteLD] : []), ...(crumbs && crumbs.length > 1 ? [breadcrumbLD(crumbs)] : []), ...extraLD];
 
   body = body.replace(/\{\{root\}\}/g, root);
 
